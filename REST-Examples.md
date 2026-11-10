@@ -41,6 +41,23 @@ ecs_read --output game.download "$ECS_BASE/api/v1/sources/SOURCE_ID/content"
 
 For a resumable transfer, keep the ETag and send `Range: bytes=<local size>-` with `If-Range`. Append only if the response is `206` and `Content-Range` starts where your local file ends. On `200`, replace the partial file. Inspect `Content-Range` or send `HEAD` before retrying a `416`. [Client integration guide](https://github.com/Provenance-Emu/emulator-content-server/blob/main/docs/protocol/client-integration.md#browse-and-download-a-game)
 
+## NAOMI ZIP and CHD sets
+
+NAOMI and NAOMI 2 GD-ROM games use a ZIP primary and its companion directory, for example `cart.zip` with `cart/gdrom.chd`. After scanning a matching folder, Games lists the ZIP once. Its `groupFileCount` and `groupError` describe the scanned set. Read the group and preserve each returned `relativePath` under a contained staging directory.
+
+```sh
+ecs_read "$ECS_BASE/api/v1/sources/ZIP_SOURCE_ID/group"
+
+stage=$(mktemp -d)
+mkdir -p "$stage/cart"
+ecs_read --output "$stage/cart.zip" "$ECS_BASE/api/v1/sources/ZIP_SOURCE_ID/content" &&
+  ecs_read --output "$stage/cart/gdrom.chd" "$ECS_BASE/api/v1/sources/CHD_SOURCE_ID/content"
+```
+
+Replace the IDs with values from the group response and check `error` and every member's availability first. Register the imported ZIP after all required downloads succeed. Missing previously scanned companions produce an error until they return and the folder is rescanned. A new ZIP without a CHD can be a cartridge game, so Flycast clients should also verify the required GD-ROM filename against their game metadata.
+
+For uploaded items, the v1 manifest can contain two required ROM assets with `relativePath` values `cart.zip` and `cart/gdrom.chd`. Clients verify the manifest hashes and preserve those paths together. [Client integration guide](https://github.com/Provenance-Emu/emulator-content-server/blob/main/docs/protocol/client-integration.md)
+
 ## Poll for changes
 
 ```sh
