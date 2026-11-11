@@ -1,4 +1,4 @@
-Emulation Server shares a library of games, saves, screenshots, artwork, and system files with Provenance, iCube, iFly, and other clients. Use the web interface or desktop app to manage a library. Use the REST API to connect another client.
+Emulation Server shares a library of games, saves, screenshots, artwork, and system files with Provenance, iCube, iFly, and other clients. Use the web interface or desktop app to manage a library. Use the REST API to connect another client. Manic EMU can browse and download games over the LAN through the optional RomM gateway.
 
 ## Get started
 
@@ -10,6 +10,7 @@ Emulation Server shares a library of games, saves, screenshots, artwork, and sys
 
 | Task | Guide |
 | --- | --- |
+| Browse shared games in Manic EMU | [Manic EMU setup](Manic-EMU) |
 | Use the desktop app | [Desktop installation](https://github.com/Provenance-Emu/emulator-content-server/blob/main/docs/operations/desktop-install.md) |
 | Reach the server on another network | [VPN and HTTPS setup](https://github.com/Provenance-Emu/emulator-content-server/blob/main/docs/operations/remote-access.md) |
 | Back up or move your library | [Backup and restore](https://github.com/Provenance-Emu/emulator-content-server/blob/main/docs/operations/backup-restore.md) |
