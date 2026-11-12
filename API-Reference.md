@@ -26,7 +26,8 @@ In the web or desktop interface, open **Settings → Server status → API and d
 | Manage accounts, roles, or libraries | `/api/v1/users`, `/api/v1/libraries`, library members, and item access |
 | Manage uploaded games and associated files | `/api/v1/items`, `/api/v1/uploads`, `/api/v1/files`, and `/api/v1/changes` |
 | Register or maintain server folders | `/api/v1/roots`, `/api/v1/root-summaries`, `/api/v1/storage-locations`, and folder watch or organization policies |
-| Scan, match, or organize existing files | `/api/v1/library-jobs`, `/api/v1/matching/plugins`, and `/api/v1/sources` |
+| Check file and lookup progress | `GET /api/v1/library-jobs/overview`, then `GET /api/v1/library-jobs/{jobId}` |
+| Improve a game lookup or organize existing files | `PUT /api/v1/sources/{sourceId}/matches/lookup-hints`, `/api/v1/matching/plugins`, and `/api/v1/sources` |
 | Install a browser player or check server administration | `/api/v1/player`, `/api/v1/plugins`, `/api/v1/server/updates`, and `/api/v1/audit` |
 | Set up cleanup hosts, review runs, or issue scoped credentials | `/api/v1/workflow-hosts`, `/api/v1/workflow-runs`, and `/api/v1/investigators` |
 | Run a scoped investigation | `/api/v1/investigator/libraries`, `/api/v1/investigator/runs`, and `/api/v1/investigator/diagnostics` |

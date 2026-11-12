@@ -103,3 +103,23 @@ Store the returned `nextCursor` after you process the page. Use that cursor on t
 - **Scoped investigation.** Create a library-scoped grant with an owner token, then use the returned investigator credential for the permitted `/api/v1/investigator` operations. The owner reviews proposals in library activity. [Investigator guide](https://github.com/Provenance-Emu/emulator-content-server/blob/main/docs/operations/mcp-investigator.md)
 
 Error responses use `application/problem+json`. Include the request ID when asking for support.
+
+## Check file and game lookup activity
+
+Use an owner session. `GET /api/v1/library-jobs/overview` reports the number of indexed games, saved details, and covers in each folder. An automatic lookup can include `jobId`, `jobState`, `processed`, `total`, and `providerFailures`. Follow `stoppedJobId` when a manual lookup needs attention.
+
+```sh
+ecs_read "$ECS_BASE/api/v1/library-jobs/overview"
+ecs_read "$ECS_BASE/api/v1/library-jobs/JOB_ID"
+```
+
+To add matching evidence for an indexed game, read its selections and replace `REVISION` in the header with the returned revision. Use `null` to clear either hint. A changed hint queues another lookup when automatic matching is on and details or the front cover are missing.
+
+```sh
+ecs_read "$ECS_BASE/api/v1/sources/SOURCE_ID/matches/selections"
+ecs_read --request PUT \
+  --header 'Content-Type: application/json' \
+  --header 'If-Match: "rev-REVISION"' \
+  --data '{"title":"Example Game (USA)","systemId":"com.provenance.nes"}' \
+  "$ECS_BASE/api/v1/sources/SOURCE_ID/matches/lookup-hints"
+```
