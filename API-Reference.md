@@ -22,6 +22,7 @@ In the web or desktop interface, open **Settings → Server status → API and d
 | Discover a server | `GET /health`, `GET /api/v1/capabilities`, and `GET /api/v1/systems` |
 | Sign in, share access, or pair a device | `/api/v1/auth`, `/api/v1/access`, `/api/v1/guest-grants`, `/api/v1/device-tokens`, and `/api/v1/device-pairing` |
 | List visible libraries or browse a collection | `GET /api/v1/browse-libraries` and `GET /api/v1/browse` |
+| Check game companions | `GET /api/v1/sources/{sourceId}/companions` and `GET /api/v1/items/{itemId}/companions` |
 | Manage accounts, roles, or libraries | `/api/v1/users`, `/api/v1/libraries`, library members, and item access |
 | Manage uploaded games and associated files | `/api/v1/items`, `/api/v1/uploads`, `/api/v1/files`, and `/api/v1/changes` |
 | Register or maintain server folders | `/api/v1/roots`, `/api/v1/root-summaries`, `/api/v1/storage-locations`, and folder watch or organization policies |

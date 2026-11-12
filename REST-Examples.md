@@ -41,6 +41,34 @@ ecs_read --output game.download "$ECS_BASE/api/v1/sources/SOURCE_ID/content"
 
 For a resumable transfer, keep the ETag and send `Range: bytes=<local size>-` with `If-Range`. Append only if the response is `206` and `Content-Range` starts where your local file ends. On `200`, replace the partial file. Inspect `Content-Range` or send `HEAD` before retrying a `416`. [Client integration guide](https://github.com/Provenance-Emu/emulator-content-server/blob/main/docs/protocol/client-integration.md#browse-and-download-a-game)
 
+## Browse Atari Jaguar and Jaguar CD
+
+Use the same read token for browsing and artwork. Check `features.romDownloadSummaries` and `features.gameCompanions` in the installed server's capabilities response before using the additions.
+
+```sh
+ecs_read "$ECS_BASE/api/v1/capabilities"
+
+# Use com.provenance.jaguarcd for the CD tab.
+ecs_read --get "$ECS_BASE/api/v1/browse" \
+  --data-urlencode 'libraryId=LIBRARY_ID' \
+  --data-urlencode 'category=games' \
+  --data-urlencode 'systemId=com.provenance.jaguar' \
+  --data-urlencode 'includeRomDownload=true' \
+  --data-urlencode 'limit=10'
+```
+
+Keep the same parameters when passing `nextCursor`. Uploaded game rows can include the `romDownload` summary. Fetch a manifest or a scanned disc group only when opening details or importing a game. Scanned games with a cover provide `source.artworkPath`. Uploaded games with a cover provide `previewAsset.id`, which can be used with `/api/v1/files/ASSET_ID/content`.
+
+### List and download an optional patch
+
+```sh
+ecs_read "$ECS_BASE/api/v1/sources/SOURCE_ID/companions"
+ecs_read --output translation.bps \
+  "$ECS_BASE/api/v1/sources/SOURCE_ID/companions/COMPANION_ID/content"
+```
+
+Use the returned `filename` and `contentPath`. Verify `sha256` after downloading. When the response includes `base.crc32` and `base.sizeBytes`, check both against the unmodified ROM before applying the patch. A missing base field means the patch header supplies no base checksum. A scanned game can offer a saved patch. Uploaded items report an empty `supportedKinds` array. Mods and texture packs are reserved for future support.
+
 ## NAOMI ZIP and CHD sets
 
 NAOMI and NAOMI 2 GD-ROM games use a ZIP primary and its companion directory, for example `cart.zip` with `cart/gdrom.chd`. After scanning a matching folder, Games lists the ZIP once. Its `groupFileCount` and `groupError` describe the scanned set. Read the group and preserve each returned `relativePath` under a contained staging directory.
