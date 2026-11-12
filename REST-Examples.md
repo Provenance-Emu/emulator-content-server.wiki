@@ -123,3 +123,14 @@ ecs_read --request PUT \
   --data '{"title":"Example Game (USA)","systemId":"com.provenance.nes"}' \
   "$ECS_BASE/api/v1/sources/SOURCE_ID/matches/lookup-hints"
 ```
+
+
+## Check server update history
+
+Use an owner session with an updater-enabled server. The response shows update mode and channel, the installed and available builds, the last completed check for the selected channel, and recent installations or rollbacks.
+
+```sh
+ecs_read "$ECS_BASE/api/v1/server/updates"
+```
+
+The desktop app checks separately for its platform's nightly installer. The server's automatic update mode installs the server package and its bundled web interface.
