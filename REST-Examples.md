@@ -133,4 +133,4 @@ Use an owner session with an updater-enabled server. The response shows update m
 ecs_read "$ECS_BASE/api/v1/server/updates"
 ```
 
-The desktop app checks separately for its platform's nightly installer. The server's automatic update mode installs the server package and its bundled web interface.
+On Apple Silicon, the notarized nightly desktop app installed in Applications checks at launch and hourly, installs verified desktop updates, and relaunches. Windows and Linux show available desktop installers in Settings → Updates. The server's automatic update mode installs the server package and its bundled web interface. See [nightly installation and updates](https://github.com/Provenance-Emu/emulator-content-server/blob/main/docs/operations/nightly-builds.md#desktop-app).
