@@ -10,6 +10,7 @@ Emulation Server shares a library of games, saves, screenshots, artwork, and sys
 
 | Task | Guide |
 | --- | --- |
+| Pair an emulator app with a PIN or QR | [Device pairing](Device-Pairing) |
 | Browse shared games in Manic EMU | [Manic EMU setup](Manic-EMU) |
 | Use the desktop app | [Desktop installation](https://github.com/Provenance-Emu/emulator-content-server/blob/main/docs/operations/desktop-install.md) |
 | Reach the server on another network | [VPN and HTTPS setup](https://github.com/Provenance-Emu/emulator-content-server/blob/main/docs/operations/remote-access.md) |

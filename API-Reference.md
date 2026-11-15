@@ -21,6 +21,7 @@ In the web or desktop interface, open **Settings → Server status → API and d
 | --- | --- |
 | Discover a server | `GET /health`, `GET /api/v1/capabilities`, and `GET /api/v1/systems` |
 | Sign in, share access, or pair a device | `/api/v1/auth`, `/api/v1/access`, `/api/v1/guest-grants`, `/api/v1/device-tokens`, and `/api/v1/device-pairing` |
+| Approve a new device request and show its PIN or QR | `GET /api/v1/device-pairing/requests` and `POST /api/v1/device-pairing/requests/{id}/approve`. [Device pairing](Device-Pairing) |
 | List visible libraries or browse a collection | `GET /api/v1/browse-libraries` and `GET /api/v1/browse` |
 | Check game companions | `GET /api/v1/sources/{sourceId}/companions` and `GET /api/v1/items/{itemId}/companions` |
 | Manage accounts, roles, or libraries | `/api/v1/users`, `/api/v1/libraries`, library members, and item access |
